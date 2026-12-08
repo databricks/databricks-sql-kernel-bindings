@@ -20,6 +20,13 @@ Tags are path-prefixed per module (`lib/<platform>/vX.Y.Z`) plus a root
 
 ## [Unreleased]
 
+## [v1.6.0] - 2026-12-08
+
+- Built from `databricks-sql-kernel` tag `v1.6.0`, commit `e5c993e65ca16905dae694a7db312d68e65be2d7`.
+  CI build and scan: [run 47961400257](https://github.com/databricks/secure-public-registry-releases-eng/actions/runs/47961400257).
+- Platforms (7): `darwin_amd64`, `darwin_arm64`, `linux_amd64`, `linux_arm`,
+  `linux_arm64`, `windows_amd64`, `windows_arm64`. Both required cgo link checks passed.
+
 ## [v1.5.0] - 2026-11-23
 
 - Built from `databricks-sql-kernel` tag `v1.5.0`, commit `5c3a909771f749174567af074bfe18c24a335f5c`.
