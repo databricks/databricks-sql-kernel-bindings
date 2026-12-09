@@ -20,6 +20,27 @@ Tags are path-prefixed per module (`lib/<platform>/vX.Y.Z`) plus a root
 
 ## [Unreleased]
 
+## [v1.7.0] - 2026-12-09
+
+- First bindings release since `v1.5.0` (`v1.6.0` was never released here: its
+  Linux archives required glibc 2.38). Built from `databricks-sql-kernel` tag
+  `v1.7.0`, commit `e2b2cd420306ed1c8b3c6f9179929c48ffbe2b05` — the Rust crate
+  and C ABI are unchanged since the kernel's `v1.6.0`. CI build and scan:
+  [run 48225113518](https://github.com/databricks/secure-public-registry-releases-eng/actions/runs/48225113518).
+- Includes the kernel `v1.6.0` changes. `tls-rustls` builds now offer the
+  post-quantum key exchange `X25519MLKEM768` first (aws-lc-rs as the rustls
+  crypto provider; `DATABRICKS_KERNEL_DISABLE_PQC=1` turns it off), and the C
+  ABI and shared telemetry runtime threads block SIGPIPE, so a TLS write after
+  a peer reset fails with `EPIPE` instead of killing a Go host that links the
+  C ABI. See the
+  [kernel changelog](https://github.com/databricks/databricks-sql-kernel/blob/v1.7.0/CHANGELOG.md)
+  for the full list.
+- Linux archives are now built against glibc 2.28
+  ([databricks/secure-public-registry-releases-eng#309](https://github.com/databricks/secure-public-registry-releases-eng/pull/309)),
+  so the Linux floor is glibc 2.28 again.
+- Platforms (7): `darwin_amd64`, `darwin_arm64`, `linux_amd64`, `linux_arm`,
+  `linux_arm64`, `windows_amd64`, `windows_arm64`. All cgo link checks passed.
+
 ## [v1.5.0] - 2026-11-23
 
 - Built from `databricks-sql-kernel` tag `v1.5.0`, commit `5c3a909771f749174567af074bfe18c24a335f5c`.
