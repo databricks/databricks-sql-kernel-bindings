@@ -37,9 +37,9 @@ Tags are path-prefixed per module (`lib/<platform>/vX.Y.Z`) plus a root
   for the full list.
 - Linux archives are now built against glibc 2.28
   ([databricks/secure-public-registry-releases-eng#309](https://github.com/databricks/secure-public-registry-releases-eng/pull/309)),
-  so the Linux floor is glibc 2.28 again.
+  so the Linux archives link on glibc 2.28 and newer.
 - Platforms (7): `darwin_amd64`, `darwin_arm64`, `linux_amd64`, `linux_arm`,
-  `linux_arm64`, `windows_amd64`, `windows_arm64`. All cgo link checks passed.
+  `linux_arm64`, `windows_amd64`, `windows_arm64`. The Linux and Windows cgo link checks passed.
 
 ## [v1.5.0] - 2026-11-23
 
