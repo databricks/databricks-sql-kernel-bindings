@@ -15,7 +15,7 @@ A kernel opt-in build links three things that MUST come from one kernel commit:
 1. **The archives here** — `lib/<platform>/libdatabricks_sql_kernel.a`, built
    from kernel `vX.Y.Z`.
 2. **The committed C header** — the driver commits `databricks_kernel.h` at
-   `internal/backend/kernel/include/` (its cgo layer `#include`s it), synced to
+   `internal/backend/kernel/` (its cgo layer `#include`s it), synced to
    the same kernel `vX.Y.Z`. It is **not** committed in this repo: the bindings
    modules carry only the archive + `#cgo LDFLAGS`, so nothing here compiles
    against the header.
@@ -54,7 +54,7 @@ doesn't export), the driver fails to link — so never bump one without the othe
    ```
 6. **Driver.** In `databricks-sql-go`, bump the `go.mod` requires to `vX.Y.Z`,
    refresh `go.sum`, set `KERNEL_REV` to the `vX.Y.Z` commit, and sync the
-   committed header (`internal/backend/kernel/include/`). Databricks maintainers:
+   committed header (`internal/backend/kernel/`). Databricks maintainers:
    see the `release-kernel-bindings` runbook for the full driver-side flow.
 
 ## Immutability
